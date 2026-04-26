@@ -1123,32 +1123,27 @@
         border: 0.5px solid rgba(200,155,60,0.22);
         border-radius: 4px;
         padding: 13px 16px;
-        margin-bottom: 10px;
         cursor:pointer;
-      " onclick="copyText('@Christine-Zhou-MDL', this)">
+      " onclick="copyText('@Czhou417', this)">
         <div style="font-size:20px;">💙</div>
         <div style="text-align:left;">
           <div style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:3px;">Venmo</div>
-          <div style="font-size:13px;color:var(--cream);font-family:var(--font-display);font-style:italic;">@Christine-Zhou-MDL</div>
+          <div style="font-size:13px;color:var(--cream);font-family:var(--font-display);font-style:italic;">@Czhou417</div>
         </div>
         <div style="margin-left:auto;font-size:9px;letter-spacing:0.15em;color:rgba(200,155,60,0.5);" class="copy-hint">TAP TO COPY</div>
       </div>
 
-      <!-- Zelle -->
+      <!-- Questions -->
       <div style="
-        display:flex; align-items:center; gap:14px;
-        background: rgba(200,155,60,0.06);
-        border: 0.5px solid rgba(200,155,60,0.22);
-        border-radius: 4px;
-        padding: 13px 16px;
-        cursor:pointer;
-      " onclick="copyText('zhou.christine@cornell.edu', this)">
-        <div style="font-size:20px;">💜</div>
-        <div style="text-align:left;">
-          <div style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:3px;">Zelle</div>
-          <div style="font-size:13px;color:var(--cream);font-family:var(--font-display);font-style:italic;">zhou.christine@cornell.edu</div>
-        </div>
-        <div style="margin-left:auto;font-size:9px;letter-spacing:0.15em;color:rgba(200,155,60,0.5);" class="copy-hint">TAP TO COPY</div>
+        margin-top: 12px;
+        font-size: 11px;
+        color: var(--cream-dim);
+        letter-spacing: 0.06em;
+        line-height: 1.7;
+        text-align: center;
+      ">
+        Questions? Reach out to
+        <a href="mailto:cwz8@cornell.edu" style="color:var(--gold);text-decoration:none;">cwz8@cornell.edu</a>
       </div>
     </div>
 
@@ -1283,7 +1278,7 @@ const products = [
     type: "Eau de Parfum",
     badge: "Pre-Order",
     desc: "A luminous white musk wrapped in night-blooming jasmine and cool silver accord. Ethereal yet grounded, it evokes moonlit gardens and the quiet intimacy of evening air.",
-    notes: ["White Musk", "Jasmine", "Silver Accord", "Bergamot"],
+    notes: ["White Musk", "Orris Butter", "Jasmine"],
     sizes: [
       { ml: 10, price: 30 },
       { ml: 30, price: 85 },
@@ -1298,7 +1293,7 @@ const products = [
     type: "Eau de Parfum",
     badge: "Pre-Order",
     desc: "A warm, enveloping fragrance that captures the last golden hour over endless dunes. Smoky oud melds with sun-baked amber and a whisper of saffron, leaving a trail that lingers like a desert sunset.",
-    notes: ["Arabian Oud", "Amber", "Saffron", "Sandalwood"],
+    notes: ["Saffron", "Hindi Oud", "Labdanum"],
     sizes: [
       { ml: 10, price: 30 },
       { ml: 30, price: 85 },
@@ -1313,7 +1308,7 @@ const products = [
     type: "Eau de Parfum",
     badge: "Pre-Order",
     desc: "Dark, lush, and magnetic. Black rose and aged oud intertwine with balsamic benzoin and a heart of rare taif rose, creating a fragrance that feels like midnight at a hidden oasis.",
-    notes: ["Black Rose", "Aged Oud", "Benzoin", "Taif Rose"],
+    notes: ["Taif Rose", "Agarwood", "Mysore Sandalwood"],
     sizes: [
       { ml: 10, price: 30 },
       { ml: 30, price: 85 },
@@ -1324,10 +1319,10 @@ const products = [
   },
   {
     id: 4,
-    name: "The Lunar Trio",
+    name: "The Signature Discovery Set",
     type: "Discovery Kit",
     badge: "Best Value",
-    desc: "Experience all three signature scents in one curated set. Three 8ml travel-size roll-ons — Lunar Musk, Saharan Dusk, and Oasis Noir — each hand-prepared and ready to wear. The perfect introduction to Maison De Lune.",
+    desc: "A curated introduction to the world of Maison De Lune. Three 8ml travel-size roll-ons — Lunar Musk, Saharan Dusk, and Oasis Noir — each hand-crafted with rare, niche-grade ingredients. The perfect way to discover your signature scent.",
     notes: ["Lunar Musk", "Saharan Dusk", "Oasis Noir"],
     sizes: [
       { ml: "3×8ml", price: 40 },
@@ -1347,25 +1342,28 @@ let qty = 1;
 // ─── Render Products ───
 function renderProducts() {
   const grid = document.getElementById('productGrid');
-  grid.innerHTML = products.map((p, i) => `
+
+  const singleBottleSVG = (p) => `
+    <svg width="90" height="120" viewBox="0 0 90 160" fill="none">
+      <rect x="30" y="8" width="30" height="10" rx="2" fill="rgba(200,155,60,0.15)" stroke="${p.colors.accent}" stroke-width="0.6"/>
+      <rect x="38" y="0" width="14" height="10" rx="1.5" fill="rgba(200,155,60,0.1)" stroke="${p.colors.accent}" stroke-width="0.5"/>
+      <rect x="22" y="18" width="46" height="100" rx="4" fill="rgba(200,155,60,0.05)" stroke="${p.colors.accent}" stroke-width="0.7"/>
+      <rect x="24" y="48" width="42" height="68" rx="3" fill="${p.moonFill}"/>
+      <rect x="28" y="60" width="34" height="30" rx="1" fill="none" stroke="${p.colors.accent}" stroke-width="0.4"/>
+      <path d="M 50 70 A 6 6 0 1 1 50 82 A 4 4 0 1 0 50 70 Z" fill="${p.colors.accent}" opacity="0.6"/>
+      <rect x="28" y="22" width="3" height="50" rx="1.5" fill="rgba(255,255,255,0.04)"/>
+    </svg>`;
+
+  const soloProducts = products.filter(p => !p.isTrio);
+  const trioProduct = products.find(p => p.isTrio);
+
+  // 3 individual scent cards
+  const soloHTML = soloProducts.map((p, i) => `
     <div class="product-card fade-section" style="animation-delay:${i * 0.1}s" onclick="openModal(${p.id})">
       <div class="product-visual">
         <div class="product-visual-bg" style="background: radial-gradient(ellipse at 50% 40%, ${p.colors.primary}, transparent 70%);"></div>
         ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
-        <svg width="90" height="120" viewBox="0 0 90 160" fill="none">
-          <!-- Bottle shape -->
-          <rect x="30" y="8" width="30" height="10" rx="2" fill="rgba(200,155,60,0.15)" stroke="${p.colors.accent}" stroke-width="0.6"/>
-          <rect x="38" y="0" width="14" height="10" rx="1.5" fill="rgba(200,155,60,0.1)" stroke="${p.colors.accent}" stroke-width="0.5"/>
-          <rect x="22" y="18" width="46" height="100" rx="4" fill="rgba(200,155,60,0.05)" stroke="${p.colors.accent}" stroke-width="0.7"/>
-          <!-- Liquid fill -->
-          <rect x="24" y="48" width="42" height="68" rx="3" fill="${p.moonFill}"/>
-          <!-- Label area -->
-          <rect x="28" y="60" width="34" height="30" rx="1" fill="none" stroke="${p.colors.accent}" stroke-width="0.4"/>
-          <!-- Moon on label -->
-          <path d="M 50 70 A 6 6 0 1 1 50 82 A 4 4 0 1 0 50 70 Z" fill="${p.colors.accent}" opacity="0.6"/>
-          <!-- Light reflection -->
-          <rect x="28" y="22" width="3" height="50" rx="1.5" fill="rgba(255,255,255,0.04)"/>
-        </svg>
+        ${singleBottleSVG(p)}
       </div>
       <div class="product-info">
         <div class="product-name">${p.name}</div>
@@ -1379,6 +1377,50 @@ function renderProducts() {
     </div>
   `).join('');
 
+  // Trio card — full width, centered, 3 bottles side by side
+  const trioColors = [
+    { accent: 'rgba(170,175,200,0.4)', moonFill: 'rgba(180,185,210,0.25)' },
+    { accent: 'rgba(200,140,50,0.5)',  moonFill: 'rgba(200,150,50,0.25)' },
+    { accent: 'rgba(160,60,80,0.35)',  moonFill: 'rgba(140,50,70,0.22)'  },
+  ];
+  const trioBottles = trioColors.map(c => `
+    <svg width="70" height="100" viewBox="0 0 90 160" fill="none">
+      <rect x="30" y="8" width="30" height="10" rx="2" fill="rgba(200,155,60,0.15)" stroke="${c.accent}" stroke-width="0.6"/>
+      <rect x="38" y="0" width="14" height="10" rx="1.5" fill="rgba(200,155,60,0.1)" stroke="${c.accent}" stroke-width="0.5"/>
+      <rect x="22" y="18" width="46" height="100" rx="4" fill="rgba(200,155,60,0.05)" stroke="${c.accent}" stroke-width="0.7"/>
+      <rect x="24" y="48" width="42" height="68" rx="3" fill="${c.moonFill}"/>
+      <rect x="28" y="60" width="34" height="30" rx="1" fill="none" stroke="${c.accent}" stroke-width="0.4"/>
+      <path d="M 50 70 A 6 6 0 1 1 50 82 A 4 4 0 1 0 50 70 Z" fill="${c.accent}" opacity="0.6"/>
+      <rect x="28" y="22" width="3" height="50" rx="1.5" fill="rgba(255,255,255,0.04)"/>
+    </svg>
+  `).join('');
+
+  const trioHTML = trioProduct ? `
+    <div style="grid-column: 1 / -1; display: flex; justify-content: center; margin-top: 12px;">
+      <div class="product-card fade-section" style="max-width:680px;width:100%;animation-delay:0.3s;" onclick="openModal(${trioProduct.id})">
+        <div class="product-visual" style="height:220px;">
+          <div class="product-visual-bg" style="background: radial-gradient(ellipse at 50% 40%, ${trioProduct.colors.primary}, transparent 70%);"></div>
+          <div class="product-badge">${trioProduct.badge}</div>
+          <div style="display:flex;align-items:flex-end;justify-content:center;gap:16px;position:relative;z-index:1;">
+            <div style="transform:rotate(-8deg) translateY(8px);">${trioBottles.split('</svg>')[0] + '</svg>'}</div>
+            <div style="transform:translateY(-4px);">${trioBottles.split('</svg>')[1] + '</svg>'}</div>
+            <div style="transform:rotate(8deg) translateY(8px);">${trioBottles.split('</svg>')[2] + '</svg>'}</div>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">${trioProduct.name}</div>
+          <div class="product-type">${trioProduct.type}</div>
+          <div class="product-notes-mini">
+            ${trioProduct.notes.map(n => `<span class="note-tag">${n}</span>`).join('')}
+          </div>
+          <div class="product-price">$${trioProduct.sizes[0].price} <span>${trioProduct.sizes[0].ml}</span></div>
+          <button class="add-btn" onclick="event.stopPropagation(); quickAdd(${trioProduct.id})">Add to Bag</button>
+        </div>
+      </div>
+    </div>
+  ` : '';
+
+  grid.innerHTML = soloHTML + trioHTML;
   observeFadeSections();
 }
 
@@ -1695,10 +1737,10 @@ function exportOrders() {
 // ─── Particles ───
 function spawnParticles() {
   const container = document.getElementById('heroParticles');
-  for (let i = 0; i < 25; i++) {
+  for (let i = 0; i < 40; i++) {
     const p = document.createElement('div');
     p.className = 'hero-particle';
-    const size = Math.random() * 2.5 + 1;
+    const size = Math.random() * 2.8 + 0.8;
     p.style.cssText = `
       width: ${size}px; height: ${size}px;
       left: ${Math.random() * 100}%;
