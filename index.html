@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison De Lune — Fragrance House</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #d4a84b;
+    --gold-dim: rgba(200,155,60,0.85);
+    --gold-faint: rgba(200,155,60,0.45);
+    --gold-glow: rgba(200,155,60,0.18);
+    --cream: #f8f2e2;
+    --cream-dim: rgba(240,225,185,0.85);
+    --bg-deep: #1c160d;
+    --bg-card: rgba(38,30,18,0.95);
+    --bg-card-hover: rgba(50,40,24,0.98);
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Cormorant Garamond', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(212,168,75,0.3);
+    color: var(--cream);
+  }
+
+  /* ─── Scrollbar ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-deep); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-faint); border-radius: 3px; }
+
+  /* ─── Animations ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes lineExpand {
+    from { width: 0; }
+    to { width: 80px; }
+  }
+  @keyframes moonGlow {
+    0%, 100% { opacity: 0.55; filter: drop-shadow(0 0 8px rgba(200,155,60,0.15)); }
+    50% { opacity: 0.85; filter: drop-shadow(0 0 20px rgba(200,155,60,0.3)); }
+  }
+  @keyframes float {
+    0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-400px) translateX(30px) scale(0.2); opacity: 0; }
+  }
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(212,168,75,0.25); }
+    50% { box-shadow: 0 0 0 8px rgba(212,168,75,0); }
+  }
+
+  .fade-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── Navigation ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(28,22,14,0.97) 0%, rgba(28,22,14,0.75) 70%, transparent 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: padding 0.3s;
+  }
+  nav.scrolled { padding: 12px 40px; background: rgba(28,22,14,0.98); }
+
+  .nav-brand {
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 0.15em;
+    color: var(--cream);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .nav-brand em { font-style: italic; color: var(--cream); }
+  .nav-brand .gold { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 0.5px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  .cart-btn {
+    position: relative;
+    background: none;
+    border: 0.5px solid var(--gold-faint);
+    color: var(--gold-dim);
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .cart-btn:hover {
+    background: rgba(200,155,60,0.1);
+    border-color: var(--gold-dim);
+  }
+  .cart-count {
+    position: absolute;
+    top: -6px; right: -6px;
+    background: var(--gold);
+    color: var(--bg-deep);
+    font-size: 9px;
+    font-weight: 500;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0;
+    transition: transform 0.3s;
+  }
+  .cart-count.bump { animation: pulse 0.4s ease; }
+
+  /* ─── Hero ─── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 70% 20%, rgba(200,150,70,0.22) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 70% at 20% 80%, rgba(150,100,40,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 90% 50% at 50% 50%, rgba(80,50,20,0.28) 0%, transparent 100%);
+  }
+  .hero-sand {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 300px;
+    background: linear-gradient(to top, rgba(80,45,10,0.25) 0%, transparent 100%);
+  }
+  .hero-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .hero-particle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(210,170,80,0.45);
+    animation: float linear infinite;
+    opacity: 0;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+  .hero-overline {
+    font-size: 10px;
+    letter-spacing: 0.45em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+  .hero-moon {
+    margin: 24px auto;
+    animation: fadeIn 1.5s ease 0.4s both;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--cream);
+    text-transform: uppercase;
+    line-height: 1.15;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+  .hero-title em { font-style: italic; color: var(--cream); }
+  .hero-title .gold { color: var(--gold); }
+  .hero-divider {
+    width: 0; height: 0.5px;
+    background: rgba(200,155,60,0.5);
+    margin: 16px auto;
+    animation: lineExpand 1.2s ease 0.8s both;
+  }
+  .hero-sub {
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--cream-dim);
+    animation: fadeUp 1s ease 1s both;
+    max-width: 400px;
+    margin: 0 auto 32px;
+  }
+  .hero-cta {
+    display: inline-block;
+    padding: 14px 48px;
+    border: 0.5px solid var(--gold-dim);
+    border-radius: 2px;
+    background: rgba(200,155,60,0.06);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.4s;
+    animation: fadeUp 1s ease 1.2s both;
+  }
+  .hero-cta:hover {
+    background: rgba(200,155,60,0.15);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(200,155,60,0.12);
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(200,155,60,0.4);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  /* ─── Section Shared ─── */
+  section {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--cream);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .section-divider {
+    width: 60px;
+    height: 0.5px;
+    background: var(--gold-faint);
+    margin: 0 auto 48px;
+  }
+
+  /* ─── Product Grid ─── */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 28px;
+    margin-top: 20px;
+  }
+
+  .product-card {
+    background: var(--bg-card);
+    border: 0.5px solid rgba(200,155,60,0.22);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+  }
+  .product-card:hover {
+    border-color: var(--gold-faint);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(200,155,60,0.06);
+  }
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-faint), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .product-card:hover::before { opacity: 1; }
+
+  .product-visual {
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-visual-bg {
+    position: absolute;
+    inset: 0;
+  }
+  .product-visual svg {
+    position: relative;
+    z-index: 1;
+    transition: transform 0.5s;
+  }
+  .product-card:hover .product-visual svg {
+    transform: scale(1.05);
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 16px; left: 16px;
+    font-size: 8px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(30,24,12,0.88);
+    border: 0.5px solid var(--gold-faint);
+    padding: 4px 10px;
+    border-radius: 2px;
+    z-index: 2;
+  }
+
+  .product-info {
+    padding: 24px;
+    text-align: center;
+  }
+  .product-name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .product-type {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 12px;
+  }
+  .product-notes-mini {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .note-tag {
+    font-size: 8.5px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(200,155,60,0.6);
+    border: 0.5px solid rgba(200,155,60,0.2);
+    padding: 3px 8px;
+    border-radius: 12px;
+  }
+  .product-price {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .product-price span {
+    font-size: 11px;
+    color: var(--cream-dim);
+    font-family: var(--font-body);
+    font-weight: 300;
+    margin-left: 4px;
+  }
+  .add-btn {
+    display: block;
+    width: 100%;
+    padding: 11px 0;
+    border: 0.5px solid var(--gold-faint);
+    border-radius: 2px;
+    background: rgba(200,155,60,0.06);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    cursor: pointer;
+    transition: all 0.35s;
+  }
+  .add-btn:hover {
+    background: rgba(200,155,60,0.15);
+    border-color: var(--gold-dim);
+  }
+  .add-btn.added {
+    background: rgba(200,155,60,0.2);
+    border-color: var(--gold);
+    color: var(--cream);
+  }
+
+  /* ─── Story Section ─── */
+  .story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .story-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 400px;
+  }
+  .story-visual-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 0.5px solid var(--gold-glow);
+  }
+  .story-text h3 {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--cream);
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+  .story-text p {
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: var(--cream-dim);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  /* ─── Size Selector in Modal ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(15,10,5,0.82);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: linear-gradient(145deg, rgba(44,34,18,0.99), rgba(34,26,14,0.99));
+    border: 0.5px solid rgba(200,155,60,0.3);
+    border-radius: 6px;
+    max-width: 540px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 40px;
+    position: relative;
+    animation: fadeUp 0.4s ease;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 20px;
+    background: none; border: none;
+    color: var(--cream-dim);
+    font-size: 20px;
+    cursor: pointer;
+    transition: color 0.3s;
+    font-family: var(--font-body);
+  }
+  .modal-close:hover { color: var(--gold); }
+
+  .modal-product-name {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-style: italic;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+  .modal-product-type {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 20px;
+  }
+  .modal-desc {
+    font-size: 13.5px;
+    font-weight: 300;
+    color: var(--cream-dim);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+  }
+  .modal-section-label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 10px;
+  }
+  .modal-notes {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .size-options {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .size-opt {
+    flex: 1;
+    padding: 14px 12px;
+    border: 0.5px solid rgba(200,155,60,0.2);
+    border-radius: 3px;
+    background: transparent;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s;
+    font-family: var(--font-body);
+  }
+  .size-opt:hover {
+    border-color: var(--gold-faint);
+    background: rgba(200,155,60,0.05);
+  }
+  .size-opt.selected {
+    border-color: var(--gold);
+    background: rgba(200,155,60,0.1);
+  }
+  .size-opt .size-ml {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+  .size-opt .size-price {
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .qty-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .qty-control {
+    display: flex;
+    align-items: center;
+    border: 0.5px solid var(--gold-faint);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .qty-btn {
+    background: rgba(200,155,60,0.06);
+    border: none;
+    color: var(--gold);
+    font-family: var(--font-body);
+    font-size: 18px;
+    width: 36px; height: 36px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .qty-btn:hover { background: rgba(200,155,60,0.15); }
+  .qty-val {
+    width: 40px;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--cream);
+    background: transparent;
+    border: none;
+    border-left: 0.5px solid var(--gold-faint);
+    border-right: 0.5px solid var(--gold-faint);
+    height: 36px;
+    line-height: 36px;
+  }
+
+  .modal-add-btn {
+    display: block;
+    width: 100%;
+    padding: 14px 0;
+    border: 0.5px solid var(--gold-dim);
+    border-radius: 2px;
+    background: rgba(200,155,60,0.1);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    cursor: pointer;
+    transition: all 0.35s;
+  }
+  .modal-add-btn:hover {
+    background: rgba(200,155,60,0.22);
+    border-color: var(--gold);
+    transform: translateY(-1px);
+  }
+
+  /* ─── Cart Drawer ─── */
+  .cart-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(5,3,1,0.7);
+  }
+  .cart-overlay.open { display: block; }
+
+  .cart-drawer {
+    position: fixed;
+    top: 0; right: -420px; bottom: 0;
+    width: 400px;
+    max-width: 90vw;
+    z-index: 301;
+    background: linear-gradient(180deg, rgba(38,30,16,0.99), rgba(28,22,12,0.99));
+    border-left: 0.5px solid rgba(200,155,60,0.15);
+    padding: 32px;
+    transition: right 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .cart-drawer.open { right: 0; }
+
+  .cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 0.5px solid var(--gold-faint);
+  }
+  .cart-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-style: italic;
+    color: var(--cream);
+  }
+  .cart-close {
+    background: none; border: none;
+    color: var(--cream-dim);
+    font-size: 22px;
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .cart-close:hover { color: var(--gold); }
+
+  .cart-items { flex: 1; }
+
+  .cart-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 0.5px solid rgba(200,155,60,0.08);
+    animation: slideIn 0.3s ease;
+  }
+  .cart-item-icon {
+    width: 56px; height: 56px;
+    border-radius: 4px;
+    background: rgba(200,155,60,0.06);
+    border: 0.5px solid rgba(200,155,60,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cart-item-details { flex: 1; }
+  .cart-item-name {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-style: italic;
+    color: var(--cream);
+    margin-bottom: 2px;
+  }
+  .cart-item-size {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 6px;
+  }
+  .cart-item-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cart-item-price {
+    font-family: var(--font-display);
+    font-size: 15px;
+    color: var(--gold);
+  }
+  .cart-item-remove {
+    background: none; border: none;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(200,155,60,0.4);
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: color 0.3s;
+  }
+  .cart-item-remove:hover { color: #c46; }
+
+  .cart-empty {
+    text-align: center;
+    padding: 60px 0;
+    color: var(--cream-dim);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+
+  .cart-footer {
+    border-top: 0.5px solid var(--gold-faint);
+    padding-top: 20px;
+    margin-top: 20px;
+  }
+  .cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .cart-total-label {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+  .cart-total-value {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--gold);
+  }
+  .checkout-btn {
+    display: block;
+    width: 100%;
+    padding: 14px 0;
+    border: none;
+    border-radius: 2px;
+    background: linear-gradient(135deg, rgba(200,155,60,0.35), rgba(180,130,40,0.25));
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cream);
+    cursor: pointer;
+    transition: all 0.4s;
+  }
+  .checkout-btn:hover {
+    background: linear-gradient(135deg, rgba(200,155,60,0.5), rgba(180,130,40,0.35));
+    box-shadow: 0 8px 32px rgba(200,155,60,0.15);
+  }
+  .checkout-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .cart-note {
+    font-size: 9px;
+    text-align: center;
+    color: rgba(200,155,60,0.35);
+    margin-top: 12px;
+    letter-spacing: 0.1em;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  /* ─── Order Confirmation Modal ─── */
+  .confirm-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    background: rgba(5,3,1,0.92);
+    backdrop-filter: blur(24px);
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+  }
+  .confirm-overlay.open { display: flex; }
+
+  .confirm-modal {
+    background: linear-gradient(145deg, rgba(44,34,18,0.99), rgba(34,26,14,0.99));
+    border: 0.5px solid rgba(200,155,60,0.35);
+    border-radius: 6px;
+    max-width: 460px;
+    width: 90%;
+    padding: 48px 40px;
+    text-align: center;
+    animation: fadeUp 0.5s ease;
+  }
+  .confirm-icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+  }
+  .confirm-title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-style: italic;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .confirm-sub {
+    font-size: 12px;
+    color: var(--cream-dim);
+    letter-spacing: 0.08em;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .confirm-order-id {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 24px;
+  }
+  .confirm-close-btn {
+    padding: 12px 40px;
+    border: 0.5px solid var(--gold-faint);
+    border-radius: 2px;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .confirm-close-btn:hover {
+    background: rgba(200,155,60,0.12);
+  }
+
+  /* ─── Footer ─── */
+  footer {
+    padding: 60px 40px 32px;
+    text-align: center;
+    border-top: 0.5px solid rgba(200,155,60,0.08);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 18px;
+    letter-spacing: 0.15em;
+    color: var(--cream);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .footer-brand em { font-style: italic; color: var(--cream); }
+  .footer-brand .gold { color: var(--gold); }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy {
+    font-size: 10px;
+    color: rgba(200,155,60,0.3);
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 20px; }
+    .story {
+      grid-template-columns: 1fr;
+      padding: 70px 20px;
+      gap: 40px;
+    }
+    .story-visual { min-height: 260px; }
+    .product-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .product-visual { height: 200px; }
+    .modal { padding: 28px; }
+    .size-options { flex-direction: column; gap: 8px; }
+    footer { padding: 40px 20px 24px; }
+  }
+  @media (max-width: 480px) {
+    .product-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<!-- Navigation -->
+<nav id="mainNav">
+  <a href="#" class="nav-brand" onclick="event.preventDefault(); window.scrollTo({top:0,behavior:'smooth'})"><span class="gold">Maison</span> <em>De</em> <span class="gold">Lune</span></a>
+  <ul class="nav-links">
+    <li><a href="#collection" onclick="event.preventDefault(); document.getElementById('collection').scrollIntoView({behavior:'smooth'})">Collection</a></li>
+    <li><a href="#story" onclick="event.preventDefault(); document.getElementById('story').scrollIntoView({behavior:'smooth'})">Our Story</a></li>
+  </ul>
+  <button class="cart-btn" onclick="toggleCart()">
+    Bag <span class="cart-count" id="cartCount" style="display:none;">0</span>
+  </button>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-sand"></div>
+  <div class="hero-particles" id="heroParticles"></div>
+
+  <div class="hero-content">
+    <div class="hero-overline">Fragrance House — Est. 2026</div>
+    <div class="hero-moon">
+      <svg width="120" height="120" viewBox="0 0 100 100" fill="none" style="animation: moonGlow 4s ease-in-out infinite;">
+        <circle cx="50" cy="50" r="46" stroke="rgba(200,155,60,0.12)" stroke-width="0.5"/>
+        <circle cx="50" cy="50" r="36" stroke="rgba(200,155,60,0.08)" stroke-width="0.5"/>
+        <path d="M 62 20 A 30 30 0 1 1 62 80 A 20 20 0 1 0 62 20 Z" fill="rgba(200,155,60,0.2)" stroke="rgba(200,155,60,0.5)" stroke-width="0.8"/>
+        <circle cx="30" cy="28" r="1.2" fill="rgba(200,155,60,0.6)"/>
+        <circle cx="72" cy="22" r="0.8" fill="rgba(200,155,60,0.45)"/>
+        <circle cx="24" cy="55" r="0.9" fill="rgba(200,155,60,0.5)"/>
+        <circle cx="78" cy="65" r="1" fill="rgba(200,155,60,0.4)"/>
+        <circle cx="40" cy="78" r="0.7" fill="rgba(200,155,60,0.4)"/>
+      </svg>
+    </div>
+    <h1 class="hero-title"><span class="gold">Maison</span> <em>De</em> <span class="gold">Lune</span></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Middle Eastern perfumery reimagined for the modern ritual</p>
+    <a class="hero-cta" onclick="event.preventDefault(); document.getElementById('collection').scrollIntoView({behavior:'smooth'})">Explore the Collection</a>
+  </div>
+  <div class="hero-scroll">Scroll ↓</div>
+</header>
+
+<!-- Collection -->
+<section id="collection">
+  <div class="fade-section">
+    <div class="section-label">First Collection</div>
+    <h2 class="section-title">Elevating Daily Rituals</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- Story -->
+<div class="story fade-section" id="story">
+  <div class="story-visual">
+    <div class="story-visual-ring" style="width:260px;height:260px;"></div>
+    <div class="story-visual-ring" style="width:200px;height:200px;"></div>
+    <div class="story-visual-ring" style="width:130px;height:130px;"></div>
+    <svg width="80" height="80" viewBox="0 0 100 100" fill="none" style="animation: moonGlow 5s ease-in-out infinite;">
+      <path d="M 62 20 A 30 30 0 1 1 62 80 A 20 20 0 1 0 62 20 Z" fill="rgba(200,155,60,0.25)" stroke="rgba(200,155,60,0.6)" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="story-text">
+    <h3>Born of Desert<br>& Moonlight</h3>
+    <p>Maison De Lune draws from centuries of Arabian perfumery tradition — oud-smoke spiraling through bazaars, rosewater on sun-warmed skin, amber resin glowing by lamplight.</p>
+    <p>Each fragrance is an invitation to pause, to breathe, to transform the ordinary into something sacred. We source exclusively from artisan distillers across the Arabian Peninsula, blending heritage methods with a contemporary sensibility.</p>
+    <p style="color: var(--gold-dim); font-style: italic;">Every bottle tells the story of a night sky you've never forgotten.</p>
+  </div>
+</div>
+
+<!-- Product Modal -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div class="modal-product-name" id="modalName"></div>
+    <div class="modal-product-type" id="modalType"></div>
+    <div class="modal-desc" id="modalDesc"></div>
+
+    <div class="modal-section-label">Fragrance Notes</div>
+    <div class="modal-notes" id="modalNotes"></div>
+
+    <div class="modal-section-label">Select Size</div>
+    <div class="size-options" id="sizeOptions"></div>
+
+    <div class="qty-row">
+      <span class="modal-section-label" style="margin-bottom:0;">Quantity</span>
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <div class="qty-val" id="qtyVal">1</div>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+    </div>
+
+    <button class="modal-add-btn" onclick="addToCartFromModal()">Add to Bag — <span id="modalTotal">$0</span></button>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <div class="cart-title">Your Bag</div>
+    <button class="cart-close" onclick="toggleCart()">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">Your bag is empty</div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-value" id="cartTotal">$0</span>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="checkout()">Place Pre-Order</button>
+    <div class="cart-note">First 30 orders receive an exclusive founding gift ✦</div>
+  </div>
+</div>
+
+<!-- Order Confirmation -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-modal" style="max-width:500px; padding: 44px 36px;">
+    <div class="confirm-icon">✦</div>
+    <div class="confirm-title">Almost There</div>
+    <div class="confirm-order-id" id="confirmOrderId">Order #MDL-000000</div>
+
+    <!-- Order summary -->
+    <div id="confirmSummary" style="
+      background: rgba(200,155,60,0.06);
+      border: 0.5px solid rgba(200,155,60,0.25);
+      border-radius: 4px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      text-align: left;
+      font-size: 11px;
+      color: var(--cream-dim);
+      letter-spacing: 0.06em;
+      line-height: 1.9;
+    "></div>
+
+    <!-- Payment instructions -->
+    <div style="margin-bottom: 22px;">
+      <div style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:12px;">Complete Your Pre-Order</div>
+      <div style="font-size:11.5px;color:var(--cream-dim);letter-spacing:0.06em;line-height:1.8;margin-bottom:16px;">
+        Send your total to Christine via Venmo or Zelle and include your order number in the note.
+      </div>
+
+      <!-- Venmo -->
+      <div style="
+        display:flex; align-items:center; gap:14px;
+        background: rgba(200,155,60,0.06);
+        border: 0.5px solid rgba(200,155,60,0.22);
+        border-radius: 4px;
+        padding: 13px 16px;
+        margin-bottom: 10px;
+        cursor:pointer;
+      " onclick="copyText('@Christine-Zhou-MDL', this)">
+        <div style="font-size:20px;">💙</div>
+        <div style="text-align:left;">
+          <div style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:3px;">Venmo</div>
+          <div style="font-size:13px;color:var(--cream);font-family:var(--font-display);font-style:italic;">@Christine-Zhou-MDL</div>
+        </div>
+        <div style="margin-left:auto;font-size:9px;letter-spacing:0.15em;color:rgba(200,155,60,0.5);" class="copy-hint">TAP TO COPY</div>
+      </div>
+
+      <!-- Zelle -->
+      <div style="
+        display:flex; align-items:center; gap:14px;
+        background: rgba(200,155,60,0.06);
+        border: 0.5px solid rgba(200,155,60,0.22);
+        border-radius: 4px;
+        padding: 13px 16px;
+        cursor:pointer;
+      " onclick="copyText('zhou.christine@cornell.edu', this)">
+        <div style="font-size:20px;">💜</div>
+        <div style="text-align:left;">
+          <div style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:3px;">Zelle</div>
+          <div style="font-size:13px;color:var(--cream);font-family:var(--font-display);font-style:italic;">zhou.christine@cornell.edu</div>
+        </div>
+        <div style="margin-left:auto;font-size:9px;letter-spacing:0.15em;color:rgba(200,155,60,0.5);" class="copy-hint">TAP TO COPY</div>
+      </div>
+    </div>
+
+    <!-- Note reminder -->
+    <div style="
+      font-size:10px;
+      letter-spacing:0.08em;
+      color:rgba(200,155,60,0.55);
+      line-height:1.7;
+      margin-bottom:26px;
+      border-top: 0.5px solid rgba(200,155,60,0.12);
+      padding-top: 16px;
+    ">
+      Include your <strong style="color:var(--gold);">Order ID</strong> + <strong style="color:var(--gold);">name</strong> in the payment note<br>so your order can be confirmed.
+    </div>
+
+    <div style="margin-bottom: 20px; text-align:left;">
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:8px;">Your Name</div>
+      <input id="customerName" type="text" placeholder="e.g. Christine Zhou" style="
+        width:100%;
+        background: rgba(200,155,60,0.06);
+        border: 0.5px solid rgba(200,155,60,0.3);
+        border-radius: 2px;
+        padding: 10px 14px;
+        font-family: var(--font-body);
+        font-size: 13px;
+        color: var(--cream);
+        letter-spacing: 0.06em;
+        outline: none;
+        margin-bottom: 10px;
+      "/>
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:8px;">Your Email</div>
+      <input id="customerEmail" type="email" placeholder="e.g. cz123@cornell.edu" style="
+        width:100%;
+        background: rgba(200,155,60,0.06);
+        border: 0.5px solid rgba(200,155,60,0.3);
+        border-radius: 2px;
+        padding: 10px 14px;
+        font-family: var(--font-body);
+        font-size: 13px;
+        color: var(--cream);
+        letter-spacing: 0.06em;
+        outline: none;
+      "/>
+    </div>
+
+    <div style="display:flex;gap:10px;">
+      <button class="confirm-close-btn" onclick="closeConfirm()" style="flex:1;">Back</button>
+      <button class="confirm-close-btn" onclick="confirmPaymentSent()" style="flex:2; background:rgba(200,155,60,0.12); border-color:var(--gold);">
+        I've Sent Payment ✦
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Order Tracker (seller view) -->
+<div id="orderTrackerOverlay" style="
+  display:none; position:fixed; inset:0;
+  background:rgba(5,3,1,0.92); z-index:9999;
+  display:none; align-items:center; justify-content:center;
+">
+  <div style="
+    background: linear-gradient(145deg, rgba(44,34,18,0.99), rgba(28,20,10,0.99));
+    border: 0.5px solid rgba(200,155,60,0.35);
+    border-radius:6px; width:90%; max-width:680px;
+    max-height:85vh; overflow-y:auto;
+    padding: 40px 36px;
+  ">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;">
+      <div>
+        <div style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:6px;">Seller Dashboard</div>
+        <div style="font-family:var(--font-display);font-size:22px;font-style:italic;color:var(--cream);">Order Tracker</div>
+      </div>
+      <button onclick="document.getElementById('orderTrackerOverlay').style.display='none'" style="
+        background:transparent;border:0.5px solid rgba(200,155,60,0.3);
+        border-radius:2px;padding:8px 16px;
+        font-family:var(--font-body);font-size:10px;letter-spacing:0.2em;
+        text-transform:uppercase;color:var(--gold);cursor:pointer;
+      ">Close</button>
+    </div>
+
+    <!-- Stats row -->
+    <div id="trackerStats" style="display:flex;gap:12px;margin-bottom:28px;flex-wrap:wrap;"></div>
+
+    <!-- Orders table -->
+    <div id="trackerTable"></div>
+
+    <div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end;">
+      <button onclick="clearOrders()" style="
+        background:transparent;border:0.5px solid rgba(200,60,60,0.4);
+        border-radius:2px;padding:8px 18px;
+        font-family:var(--font-body);font-size:10px;letter-spacing:0.2em;
+        text-transform:uppercase;color:rgba(220,100,100,0.7);cursor:pointer;
+      ">Clear All Orders</button>
+      <button onclick="exportOrders()" style="
+        background:rgba(200,155,60,0.1);border:0.5px solid rgba(200,155,60,0.4);
+        border-radius:2px;padding:8px 18px;
+        font-family:var(--font-body);font-size:10px;letter-spacing:0.2em;
+        text-transform:uppercase;color:var(--gold);cursor:pointer;
+      ">Export CSV</button>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-brand"><span class="gold">Maison</span> <em>De</em> <span class="gold">Lune</span></div>
+  <div class="footer-links">
+    <a href="#">Shipping & Returns</a>
+    <a href="#">Contact</a>
+    <a href="#">Instagram</a>
+    <a href="#">Privacy</a>
+  </div>
+  <div class="footer-copy">&copy; 2026 Maison De Lune. All rights reserved.</div>
+  <div style="margin-top:20px;">
+    <button onclick="openOrderTracker()" style="
+      background:transparent;border:none;
+      font-family:var(--font-body);font-size:9px;
+      letter-spacing:0.2em;text-transform:uppercase;
+      color:rgba(200,155,60,0.2);cursor:pointer;
+      padding:4px 8px;
+    " title="Seller View">✦ seller</button>
+  </div>
+</footer>
+
+<script>
+// ─── Product Data ───
+const products = [
+  {
+    id: 1,
+    name: "Lunar Musk",
+    type: "Eau de Parfum",
+    badge: "Pre-Order",
+    desc: "A luminous white musk wrapped in night-blooming jasmine and cool silver accord. Ethereal yet grounded, it evokes moonlit gardens and the quiet intimacy of evening air.",
+    notes: ["White Musk", "Jasmine", "Silver Accord", "Bergamot"],
+    sizes: [
+      { ml: 10, price: 30 },
+      { ml: 30, price: 85 },
+      { ml: 50, price: 140 },
+    ],
+    colors: { primary: "rgba(140,150,180,0.15)", accent: "rgba(170,175,200,0.4)" },
+    moonFill: "rgba(180,185,210,0.25)",
+  },
+  {
+    id: 2,
+    name: "Saharan Dusk",
+    type: "Eau de Parfum",
+    badge: "Pre-Order",
+    desc: "A warm, enveloping fragrance that captures the last golden hour over endless dunes. Smoky oud melds with sun-baked amber and a whisper of saffron, leaving a trail that lingers like a desert sunset.",
+    notes: ["Arabian Oud", "Amber", "Saffron", "Sandalwood"],
+    sizes: [
+      { ml: 10, price: 30 },
+      { ml: 30, price: 85 },
+      { ml: 50, price: 140 },
+    ],
+    colors: { primary: "rgba(180,120,40,0.2)", accent: "rgba(200,140,50,0.5)" },
+    moonFill: "rgba(200,150,50,0.25)",
+  },
+  {
+    id: 3,
+    name: "Oasis Noir",
+    type: "Eau de Parfum",
+    badge: "Pre-Order",
+    desc: "Dark, lush, and magnetic. Black rose and aged oud intertwine with balsamic benzoin and a heart of rare taif rose, creating a fragrance that feels like midnight at a hidden oasis.",
+    notes: ["Black Rose", "Aged Oud", "Benzoin", "Taif Rose"],
+    sizes: [
+      { ml: 10, price: 30 },
+      { ml: 30, price: 85 },
+      { ml: 50, price: 140 },
+    ],
+    colors: { primary: "rgba(100,40,50,0.18)", accent: "rgba(160,60,80,0.35)" },
+    moonFill: "rgba(140,50,70,0.22)",
+  },
+  {
+    id: 4,
+    name: "The Lunar Trio",
+    type: "Discovery Kit",
+    badge: "Best Value",
+    desc: "Experience all three signature scents in one curated set. Three 8ml travel-size roll-ons — Lunar Musk, Saharan Dusk, and Oasis Noir — each hand-prepared and ready to wear. The perfect introduction to Maison De Lune.",
+    notes: ["Lunar Musk", "Saharan Dusk", "Oasis Noir"],
+    sizes: [
+      { ml: "3×8ml", price: 40 },
+    ],
+    colors: { primary: "rgba(200,155,60,0.15)", accent: "rgba(212,168,75,0.5)" },
+    moonFill: "rgba(200,155,60,0.22)",
+    isTrio: true,
+  },
+];
+
+// ─── State ───
+let cart = [];
+let modalProduct = null;
+let selectedSizeIdx = 1;
+let qty = 1;
+
+// ─── Render Products ───
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = products.map((p, i) => `
+    <div class="product-card fade-section" style="animation-delay:${i * 0.1}s" onclick="openModal(${p.id})">
+      <div class="product-visual">
+        <div class="product-visual-bg" style="background: radial-gradient(ellipse at 50% 40%, ${p.colors.primary}, transparent 70%);"></div>
+        ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+        <svg width="90" height="120" viewBox="0 0 90 160" fill="none">
+          <!-- Bottle shape -->
+          <rect x="30" y="8" width="30" height="10" rx="2" fill="rgba(200,155,60,0.15)" stroke="${p.colors.accent}" stroke-width="0.6"/>
+          <rect x="38" y="0" width="14" height="10" rx="1.5" fill="rgba(200,155,60,0.1)" stroke="${p.colors.accent}" stroke-width="0.5"/>
+          <rect x="22" y="18" width="46" height="100" rx="4" fill="rgba(200,155,60,0.05)" stroke="${p.colors.accent}" stroke-width="0.7"/>
+          <!-- Liquid fill -->
+          <rect x="24" y="48" width="42" height="68" rx="3" fill="${p.moonFill}"/>
+          <!-- Label area -->
+          <rect x="28" y="60" width="34" height="30" rx="1" fill="none" stroke="${p.colors.accent}" stroke-width="0.4"/>
+          <!-- Moon on label -->
+          <path d="M 50 70 A 6 6 0 1 1 50 82 A 4 4 0 1 0 50 70 Z" fill="${p.colors.accent}" opacity="0.6"/>
+          <!-- Light reflection -->
+          <rect x="28" y="22" width="3" height="50" rx="1.5" fill="rgba(255,255,255,0.04)"/>
+        </svg>
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-type">${p.type}</div>
+        <div class="product-notes-mini">
+          ${p.notes.slice(0, 3).map(n => `<span class="note-tag">${n}</span>`).join('')}
+        </div>
+        <div class="product-price">From $${p.sizes[0].price} <span>${p.sizes[0].ml}ml</span></div>
+        <button class="add-btn" onclick="event.stopPropagation(); quickAdd(${p.id})">Add to Bag</button>
+      </div>
+    </div>
+  `).join('');
+
+  observeFadeSections();
+}
+
+// ─── Modal ───
+function openModal(id) {
+  modalProduct = products.find(p => p.id === id);
+  selectedSizeIdx = 1;
+  qty = 1;
+
+  document.getElementById('modalName').textContent = modalProduct.name;
+  document.getElementById('modalType').textContent = modalProduct.type;
+  document.getElementById('modalDesc').textContent = modalProduct.desc;
+
+  document.getElementById('modalNotes').innerHTML = modalProduct.notes.map(n =>
+    `<span class="note-tag">${n}</span>`
+  ).join('');
+
+  renderSizeOptions();
+  updateModalTotal();
+
+  document.getElementById('qtyVal').textContent = qty;
+  document.getElementById('productModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('productModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderSizeOptions() {
+  document.getElementById('sizeOptions').innerHTML = modalProduct.sizes.map((s, i) => `
+    <button class="size-opt ${i === selectedSizeIdx ? 'selected' : ''}" onclick="selectSize(${i})">
+      <div class="size-ml">${s.ml}ml</div>
+      <div class="size-price">$${s.price}</div>
+    </button>
+  `).join('');
+}
+
+function selectSize(i) {
+  selectedSizeIdx = i;
+  renderSizeOptions();
+  updateModalTotal();
+}
+
+function changeQty(d) {
+  qty = Math.max(1, Math.min(10, qty + d));
+  document.getElementById('qtyVal').textContent = qty;
+  updateModalTotal();
+}
+
+function updateModalTotal() {
+  const total = modalProduct.sizes[selectedSizeIdx].price * qty;
+  document.getElementById('modalTotal').textContent = `$${total}`;
+}
+
+// ─── Cart ───
+function addToCartFromModal() {
+  const size = modalProduct.sizes[selectedSizeIdx];
+  cart.push({
+    id: Date.now(),
+    productId: modalProduct.id,
+    name: modalProduct.name,
+    type: modalProduct.type,
+    ml: size.ml,
+    price: size.price,
+    qty: qty,
+    accent: modalProduct.colors.accent,
+  });
+  updateCartUI();
+  closeModal();
+  setTimeout(() => toggleCart(), 200);
+}
+
+function quickAdd(productId) {
+  const p = products.find(x => x.id === productId);
+  const size = p.sizes[0]; // default 10ml
+  cart.push({
+    id: Date.now(),
+    productId: p.id,
+    name: p.name,
+    type: p.type,
+    ml: size.ml,
+    price: size.price,
+    qty: 1,
+    accent: p.colors.accent,
+  });
+  updateCartUI();
+
+  // Flash the button
+  const btn = event.target;
+  btn.textContent = '✓ Added';
+  btn.classList.add('added');
+  setTimeout(() => {
+    btn.textContent = 'Add to Bag';
+    btn.classList.remove('added');
+  }, 1500);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const countEl = document.getElementById('cartCount');
+  const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+  countEl.style.display = totalItems > 0 ? 'flex' : 'none';
+  countEl.textContent = totalItems;
+  countEl.classList.remove('bump');
+  void countEl.offsetWidth;
+  countEl.classList.add('bump');
+
+  const itemsEl = document.getElementById('cartItems');
+  const emptyEl = document.getElementById('cartEmpty');
+  const footerEl = document.getElementById('cartFooter');
+
+  if (cart.length === 0) {
+    emptyEl.style.display = 'block';
+    footerEl.style.display = 'none';
+    itemsEl.innerHTML = '<div class="cart-empty">Your bag is empty</div>';
+    return;
+  }
+
+  footerEl.style.display = 'block';
+  itemsEl.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-icon">
+        <svg width="24" height="32" viewBox="0 0 90 160" fill="none">
+          <rect x="22" y="18" width="46" height="100" rx="4" fill="rgba(200,155,60,0.05)" stroke="${item.accent}" stroke-width="0.7"/>
+          <rect x="24" y="48" width="42" height="68" rx="3" fill="rgba(200,155,60,0.15)"/>
+          <rect x="30" y="8" width="30" height="10" rx="2" fill="rgba(200,155,60,0.1)" stroke="${item.accent}" stroke-width="0.5"/>
+          <rect x="38" y="0" width="14" height="10" rx="1.5" fill="rgba(200,155,60,0.08)" stroke="${item.accent}" stroke-width="0.4"/>
+        </svg>
+      </div>
+      <div class="cart-item-details">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-size">${item.type} · ${item.ml}ml · Qty ${item.qty}</div>
+        <div class="cart-item-bottom">
+          <div class="cart-item-price">$${item.price * item.qty}</div>
+          <button class="cart-item-remove" onclick="removeFromCart(${item.id})">Remove</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartTotal').textContent = `$${total}`;
+}
+
+function toggleCart() {
+  const overlay = document.getElementById('cartOverlay');
+  const drawer = document.getElementById('cartDrawer');
+  const isOpen = drawer.classList.contains('open');
+  if (isOpen) {
+    drawer.classList.remove('open');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  } else {
+    drawer.classList.add('open');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+// ─── Checkout ───
+function checkout() {
+  if (cart.length === 0) return;
+  const orderId = 'MDL-' + String(Math.floor(100000 + Math.random() * 900000));
+  document.getElementById('confirmOrderId').textContent = 'Order #' + orderId;
+
+  // Build order summary
+  let total = 0;
+  let summaryHTML = '';
+  cart.forEach(item => {
+    const lineTotal = item.price * item.qty;
+    total += lineTotal;
+    summaryHTML += `<div style="display:flex;justify-content:space-between;"><span>${item.name} (${item.size}) × ${item.qty}</span><span style="color:var(--gold);">$${lineTotal.toFixed(2)}</span></div>`;
+  });
+  summaryHTML += `<div style="border-top:0.5px solid rgba(200,155,60,0.2);margin-top:10px;padding-top:10px;display:flex;justify-content:space-between;font-size:12px;"><span style="color:var(--cream);">Total Due</span><span style="color:var(--gold);font-size:13px;">$${total.toFixed(2)}</span></div>`;
+  document.getElementById('confirmSummary').innerHTML = summaryHTML;
+
+  // Store pending order data
+  window._pendingOrder = { orderId, cart: JSON.parse(JSON.stringify(cart)), total };
+
+  toggleCart();
+  setTimeout(() => {
+    document.getElementById('confirmOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }, 300);
+
+  cart = [];
+  updateCartUI();
+}
+
+function copyText(text, el) {
+  navigator.clipboard.writeText(text).catch(() => {});
+  const hint = el.querySelector('.copy-hint');
+  if (hint) { hint.textContent = 'COPIED!'; hint.style.color = 'var(--gold)'; setTimeout(() => { hint.textContent = 'TAP TO COPY'; hint.style.color = ''; }, 2000); }
+}
+
+function confirmPaymentSent() {
+  const name = document.getElementById('customerName').value.trim();
+  const email = document.getElementById('customerEmail').value.trim();
+  if (!name) { showToast('Please enter your name.'); return; }
+  if (!email || !email.includes('@')) { showToast('Please enter a valid email.'); return; }
+  const p = window._pendingOrder;
+  if (!p) return;
+
+  const orders = JSON.parse(localStorage.getItem('mdl_orders') || '[]');
+  orders.push({
+    orderId: p.orderId,
+    name,
+    email,
+    items: p.cart.map(i => `${i.name} (${i.size}) x${i.qty}`).join(', '),
+    total: p.total.toFixed(2),
+    date: new Date().toLocaleDateString(),
+    status: 'Pending Payment'
+  });
+  localStorage.setItem('mdl_orders', JSON.stringify(orders));
+  window._pendingOrder = null;
+
+  document.getElementById('confirmOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  showToast('Order logged! We\'ll confirm once payment is received ✦');
+}
+
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = `
+    position:fixed;bottom:32px;left:50%;transform:translateX(-50%);
+    background:rgba(28,22,12,0.97);border:0.5px solid rgba(200,155,60,0.4);
+    color:var(--cream);font-family:var(--font-body);font-size:11px;
+    letter-spacing:0.1em;padding:14px 24px;border-radius:4px;z-index:99999;
+    animation:fadeUp 0.4s ease;
+  `;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 4000);
+}
+
+function closeConfirm() {
+  document.getElementById('confirmOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function openOrderTracker() {
+  const pwd = prompt('Enter seller password:');
+  if (pwd !== 'mdl2026') { alert('Incorrect password.'); return; }
+
+  const orders = JSON.parse(localStorage.getItem('mdl_orders') || '[]');
+  const overlay = document.getElementById('orderTrackerOverlay');
+
+  // Stats
+  const totalOrders = orders.length;
+  const totalRevenue = orders.reduce((s, o) => s + parseFloat(o.total), 0);
+  document.getElementById('trackerStats').innerHTML = [
+    { label: 'Total Orders', value: totalOrders },
+    { label: 'Revenue Expected', value: '$' + totalRevenue.toFixed(2) },
+    { label: 'Slots Remaining', value: Math.max(0, 30 - totalOrders) + ' / 30' },
+  ].map(s => `
+    <div style="flex:1;min-width:120px;background:rgba(200,155,60,0.07);border:0.5px solid rgba(200,155,60,0.2);border-radius:4px;padding:14px 16px;text-align:center;">
+      <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:6px;">${s.label}</div>
+      <div style="font-family:var(--font-display);font-size:20px;font-style:italic;color:var(--cream);">${s.value}</div>
+    </div>
+  `).join('');
+
+  // Table
+  if (orders.length === 0) {
+    document.getElementById('trackerTable').innerHTML = '<div style="text-align:center;color:var(--cream-dim);font-size:12px;padding:30px 0;">No orders yet.</div>';
+  } else {
+    document.getElementById('trackerTable').innerHTML = `
+      <div style="display:grid;grid-template-columns:0.8fr 0.9fr 1.2fr 1.6fr 0.6fr 0.7fr;gap:0;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-dim);padding:0 12px 10px;">
+        <span>Order ID</span><span>Name</span><span>Email</span><span>Items</span><span>Total</span><span>Date</span>
+      </div>
+      ${orders.map((o, i) => `
+        <div style="display:grid;grid-template-columns:0.8fr 0.9fr 1.2fr 1.6fr 0.6fr 0.7fr;gap:0;
+          background:${i%2===0 ? 'rgba(200,155,60,0.04)' : 'transparent'};
+          border-top:0.5px solid rgba(200,155,60,0.08);
+          padding:12px;font-size:10px;color:var(--cream-dim);letter-spacing:0.03em;align-items:center;">
+          <span style="color:var(--gold);font-size:9px;">${o.orderId}</span>
+          <span>${o.name}</span>
+          <span style="font-size:9px;word-break:break-all;">${o.email || '—'}</span>
+          <span style="font-size:9px;">${o.items}</span>
+          <span style="color:var(--gold);">$${o.total}</span>
+          <span style="font-size:9px;">${o.date}</span>
+        </div>
+      `).join('')}
+    `;
+  }
+
+  overlay.style.display = 'flex';
+}
+
+function clearOrders() {
+  if (confirm('Clear all orders? This cannot be undone.')) {
+    localStorage.removeItem('mdl_orders');
+    openOrderTracker();
+  }
+}
+
+function exportOrders() {
+  const orders = JSON.parse(localStorage.getItem('mdl_orders') || '[]');
+  if (!orders.length) { showToast('No orders to export.'); return; }
+  const csv = ['Order ID,Name,Email,Items,Total,Date']
+    .concat(orders.map(o => `${o.orderId},"${o.name}","${o.email || ''}","${o.items}",${o.total},${o.date}`))
+    .join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+  a.download = 'maison_de_lune_orders.csv';
+  a.click();
+}
+
+// ─── Particles ───
+function spawnParticles() {
+  const container = document.getElementById('heroParticles');
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'hero-particle';
+    const size = Math.random() * 2.5 + 1;
+    p.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      left: ${Math.random() * 100}%;
+      bottom: ${Math.random() * 40}%;
+      animation-duration: ${Math.random() * 7 + 6}s;
+      animation-delay: ${Math.random() * 10}s;
+    `;
+    container.appendChild(p);
+  }
+}
+
+// ─── Scroll Observers ───
+function observeFadeSections() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-section').forEach(el => observer.observe(el));
+}
+
+// ─── Nav Scroll ───
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ─── Close modals on Escape ───
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeModal();
+    closeConfirm();
+    if (document.getElementById('cartDrawer').classList.contains('open')) toggleCart();
+  }
+});
+
+// ─── Init ───
+spawnParticles();
+renderProducts();
+</script>
